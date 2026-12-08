@@ -1,9 +1,9 @@
 """桌面文件自动整理工具 v1.0 —— 只整理图片"""
-
+import argparse
 import shutil
 from pathlib import Path
 
-TARGET_DIR = Path(r"C:\Users\Lenovo\Desktop\my-first-project\test_data")
+
 
 CATEGORY_MAP = {
     "Images": {".jpg", ".jpeg", ".png", ".gif", ".bmp"},
@@ -40,6 +40,19 @@ def organize(target):
     return moved
 
 
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="按后缀把目录里的文件分类整理到子文件夹")
+    parser.add_argument("--dir", required=True,
+                        help="要整理的目录路径，例如 --dir trial")
+    return parser.parse_args()
+
+
 if __name__ == "__main__":
-    count = organize(TARGET_DIR)
+    args = parse_args()
+    target = Path(args.dir)
+    if not target.is_dir():
+        print(f"错误：目录不存在 -> {target}")
+        raise SystemExit(1)
+    count = organize(target)
     print(f"完成，共移动 {count} 个文件。")
